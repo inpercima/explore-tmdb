@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
@@ -46,6 +46,7 @@ import { Query } from './query.model';
 export class Dashboard implements OnInit {
   private fb = inject(NonNullableFormBuilder);
   private listService = inject(ListService);
+  private cdr = inject(ChangeDetectorRef);
 
   loading = false;
 
@@ -81,7 +82,11 @@ export class Dashboard implements OnInit {
   onSubmit(): void {
     this.loading = true;
     this.list = undefined;
-    this.listService.list(this.listForm.value as Query).subscribe((list) => (this.list = list));
+    this.listService.list(this.listForm.value as Query).subscribe((list) => {
+      this.list = list;
+      // The app is zoneless, so mark the view for check once the response arrives.
+      this.cdr.markForCheck();
+    });
   }
 
   private optionsFilter(term: string): Option[] {

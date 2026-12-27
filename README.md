@@ -124,9 +124,14 @@ ng test
 # run end-to-end tests
 ng e2e
 
+# run end-to-end tests headless (for example in CI)
+pnpm e2e
+
 # lint files
 ng lint
 ```
+
+The end-to-end tests stub the backend with `cy.intercept`, so they run offline and never call TMDb or use an API key. The headless run needs the Cypress binary (`pnpm exec cypress install`).
 
 ## Configuration
 

@@ -1,0 +1,71 @@
+{
+  "name": "inpercima - all seen movies",
+  "description": "Fixture list for the end-to-end tests. It is served by cy.intercept and never fetched from a real backend.",
+  "items": [
+    {
+      "title": "The Matrix",
+      "original_title": "The Matrix",
+      "release_date": "1999-03-31",
+      "cast": [
+        "Keanu Reeves",
+        "Laurence Fishburne",
+        "Carrie-Anne Moss",
+        "Hugo Weaving",
+        "Gloria Foster"
+      ],
+      "comment": "Rewatch every year.<br />\r\nStill holds up."
+    },
+    {
+      "title": "The Matrix Reloaded",
+      "original_title": "The Matrix Reloaded",
+      "release_date": "2003-05-15",
+      "cast": [
+        "Keanu Reeves",
+        "Laurence Fishburne",
+        "Carrie-Anne Moss",
+        "Hugo Weaving",
+        "Jada Pinkett Smith"
+      ],
+      "comment": ""
+    },
+    {
+      "title": "Inception",
+      "original_title": "Inception",
+      "release_date": "2010-07-16",
+      "cast": [
+        "Leonardo DiCaprio",
+        "Joseph Gordon-Levitt",
+        "Elliot Page",
+        "Tom Hardy",
+        "Ken Watanabe"
+      ],
+      "comment": "Dream within a dream."
+    },
+    {
+      "title": "Spirited Away",
+      "original_title": "千と千尋の神隠し",
+      "release_date": "2001-07-20",
+      "cast": [
+        "Rumi Hiiragi",
+        "Miyu Irino",
+        "Mari Natsuki",
+        "Takashi Naito",
+        "Yasuko Sawaguchi"
+      ],
+      "comment": ""
+    },
+    {
+      "title": "Interstellar",
+      "original_title": "Interstellar",
+      "release_date": "2014-11-07",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Jessica Chastain",
+        "Mackenzie Foy",
+        "Ellen Burstyn"
+      ],
+      "comment": ""
+    }
+  ]
+}

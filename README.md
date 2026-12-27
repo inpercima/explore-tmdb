@@ -74,14 +74,18 @@ cp src/environments/environment.ts src/environments/environment.dev.ts
 Edit `src/environments/environment.dev.ts` to match your local setup:
 
 * Set `production: false`
-* Configure `api` URL (default: `./api/`)
+* Keep the default `api` URL (`./api/rest/`) to use the local development proxy
 * Adjust other settings as needed (see [Configuration](#configuration) section)
 
 ### Running in development mode
 
+Set up the [PHP API](./api/README.md) and start [Apache with Docker Compose](./README_docker.md), or run a local Apache server with `api/` as its document root. Angular forwards development requests under `/api/rest/` to `http://127.0.0.1:80/rest/`.
+
 ```bash
 pnpm start
 ```
+
+If Apache listens on a different port, use the same port for the proxy. For example, with `APACHE_PORT=8080` in the Docker Compose `.env` file, start Angular with `APACHE_PORT=8080 pnpm start`.
 
 The application will be available at [http://localhost:4200/](http://localhost:4200/) and automatically reload when you make changes to the source code.
 
@@ -147,7 +151,7 @@ Change for `production mode` the option `production` to `true`.
 
 Defines the URL to the backend.
 
-* default: `./`
+* default: `./api/rest/`
 * type: `string`
 
 ### `appname`

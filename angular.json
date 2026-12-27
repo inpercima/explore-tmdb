@@ -103,7 +103,8 @@
               "buildTarget": "explore-tmdb:build:production"
             },
             "development": {
-              "buildTarget": "explore-tmdb:build:development"
+              "buildTarget": "explore-tmdb:build:development",
+              "proxyConfig": "src/proxy.conf.cjs"
             }
           },
           "defaultConfiguration": "development"

@@ -10,15 +10,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { EMPTY, Observable, of } from 'rxjs';
-import {
-  debounceTime,
-  distinctUntilChanged,
-  filter,
-  map,
-  startWith,
-  switchMap,
-} from 'rxjs/operators';
+import { EMPTY, Observable } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map, startWith } from 'rxjs/operators';
 import { Item } from './item.model';
 import { OPTIONS } from './list.config';
 import { List } from './list.model';
@@ -51,7 +44,7 @@ export class Dashboard implements OnInit {
 
   filteredOptions$: Observable<Option[]> = EMPTY;
   list: List | undefined;
-  items$: Observable<Item[]> = EMPTY;
+  items$: Observable<Item[] | null> = EMPTY;
 
   listForm = this.fb.group({
     listId: ['', Validators.required],
@@ -74,7 +67,7 @@ export class Dashboard implements OnInit {
         debounceTime(1000),
         filter((term) => term.length >= 3 || !term.length),
         distinctUntilChanged(),
-        switchMap((term) => (term ? of(this.itemFilter(term)) : EMPTY)),
+        map((term) => (term ? this.itemFilter(term) : null)),
       ) ?? EMPTY;
   }
 
